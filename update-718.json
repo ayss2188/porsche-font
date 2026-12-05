@@ -1,7 +1,9 @@
 {
-  "version": "v4.6.0",
-  "versionCode": 460000,
-  "zipUrl": "https://github.com/ayss2188/porsche-font/releases/download/v4.6.0/porsche-font-718-v4.6.0.zip",
-  "changelog": "https://raw.githubusercontent.com/ayss2188/porsche-font/main/CHANGELOG-latest.md",
-  "sha256": "c2796c34cba77625557f874df1e608b2fa02d7ead92adf5100d68e61785ca2ed"
+  "version": "v4.7.2",
+  "versionCode": 470200,
+  "zipUrl": "https://github.com/ayss2188/porsche-font/releases/download/v4.7.2/porsche-font-718-v4.7.2.zip",
+  "changelog": "https://cfs-porsche-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/porsche/718/CHANGELOG.md",
+  "sha256": "00be11a2c05ab3b77c49cad42f0e1064aaae04673eef18a7e92f2315e49ccbc6",
+  "size": 29916032,
+  "minModuleCode": 460000
 }
