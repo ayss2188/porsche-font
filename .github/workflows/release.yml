@@ -1,7 +1,7 @@
 name: Release
 
-# 一次跑完：取字体素材 → 打 4 个包（三合一 + 3 个单色）→ 建 Release → 写回 4 个 update.json
-# 手动触发：Actions 页 → 左侧 Release → Run workflow
+# 涓€娆¤窇瀹岋細鍙栧瓧浣撶礌鏉?鈫?鎵?4 涓寘锛堜笁鍚堜竴 + 3 涓崟鑹诧級鈫?寤?Release 鈫?鍐欏洖 4 涓?update.json
+# 鎵嬪姩瑙﹀彂锛欰ctions 椤?鈫?宸︿晶 Release 鈫?Run workflow
 on:
   workflow_dispatch:
 
@@ -9,13 +9,9 @@ permissions:
   contents: write
 
 env:
-  # ⚠️ 这里指向「字体素材」Release 的附件（三合一 zip，里面是 profiles/*.ttf）。
-  #    fonts-v4 = 修好 PostScript 名的那一版（v4.3.5 起必须用这个）：
-  #      旧版三份字体的 name 表是坏的（postscript 名 = "未定义"），
-  #      一加 ColorOS 这类"按 postscriptName 找字体"的 ROM 会满屏方块。
-  #      v1 仍然在线（老 tag 的包要能重打），但**不要再退回去**。
-  #    换 fonts-v2 之前请确认该 Release 已经建好、附件已上传，否则 CI 会在取字体那步失败。
-  FONTS_ZIP_URL: "https://github.com/ayss2188/porsche-font/releases/download/fonts-v7/porsche-font-profiles-v7.zip"
+  # 鈿狅笍 杩欓噷鎸囧悜銆屽瓧浣撶礌鏉愩€峈elease 鐨勯檮浠讹紙涓夊悎涓€ zip锛岄噷闈㈡槸 profiles/*.ttf锛夈€?  #    fonts-v4 = 淇ソ PostScript 鍚嶇殑閭ｄ竴鐗堬紙v4.3.5 璧峰繀椤荤敤杩欎釜锛夛細
+  #      鏃х増涓変唤瀛椾綋鐨?name 琛ㄦ槸鍧忕殑锛坧ostscript 鍚?= "鏈畾涔?锛夛紝
+  #      涓€鍔?ColorOS 杩欑被"鎸?postscriptName 鎵惧瓧浣?鐨?ROM 浼氭弧灞忔柟鍧椼€?  #      v1 浠嶇劧鍦ㄧ嚎锛堣€?tag 鐨勫寘瑕佽兘閲嶆墦锛夛紝浣?*涓嶈鍐嶉€€鍥炲幓**銆?  #    鎹?fonts-v2 涔嬪墠璇风‘璁よ Release 宸茬粡寤哄ソ銆侀檮浠跺凡涓婁紶锛屽惁鍒?CI 浼氬湪鍙栧瓧浣撻偅姝ュけ璐ャ€?  FONTS_ZIP_URL: "https://github.com/ayss2188/porsche-font/releases/download/fonts-v9/porsche-font-profiles-v9.zip"
 
 jobs:
   build:
@@ -23,23 +19,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 取字体素材（从 Release 附件里拆出三套配色）
+      - name: 鍙栧瓧浣撶礌鏉愶紙浠?Release 闄勪欢閲屾媶鍑轰笁濂楅厤鑹诧級
         run: |
           set -e
           mkdir -p module/builtin
-          if [ -z "$FONTS_ZIP_URL" ] || [ "${FONTS_ZIP_URL#*在此粘贴}" != "$FONTS_ZIP_URL" ]; then
-            echo "::warning::还没填 FONTS_ZIP_URL，改用仓库里已有的 builtin/ 字体（如果有）"
+          if [ -z "$FONTS_ZIP_URL" ] || [ "${FONTS_ZIP_URL#*鍦ㄦ绮樿创}" != "$FONTS_ZIP_URL" ]; then
+            echo "::warning::杩樻病濉?FONTS_ZIP_URL锛屾敼鐢ㄤ粨搴撻噷宸叉湁鐨?builtin/ 瀛椾綋锛堝鏋滄湁锛?
           else
             curl -fsSL "$FONTS_ZIP_URL" -o /tmp/fonts.zip
             unzip -o -j /tmp/fonts.zip 'profiles/*.ttf' -d module/builtin/ || true
             unzip -o -j /tmp/fonts.zip 'system/fonts_src/*.ttf' -d module/builtin/ || true
           fi
-          echo "---- builtin 里的字体 ----"
+          echo "---- builtin 閲岀殑瀛椾綋 ----"
           ls -l module/builtin/ || true
           n=$(ls module/builtin/*.ttf 2>/dev/null | wc -l)
-          [ "$n" -ge 1 ] || { echo "::error::没有拿到任何字体，无法打包"; exit 1; }
+          [ "$n" -ge 1 ] || { echo "::error::娌℃湁鎷垮埌浠讳綍瀛椾綋锛屾棤娉曟墦鍖?; exit 1; }
 
-      - name: 读版本号
+      - name: 璇荤増鏈彿
         id: ver
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -47,87 +43,72 @@ jobs:
           set -e
           VER=$(sed -n 's/^version=//p' module/module.prop | head -n1 | tr -d '\r')
           CODE=$(sed -n 's/^versionCode=//p' module/module.prop | head -n1 | tr -d '\r')
-          [ -n "$VER" ] && [ -n "$CODE" ] || { echo "::error::module.prop 里读不到 version / versionCode"; exit 1; }
+          [ -n "$VER" ] && [ -n "$CODE" ] || { echo "::error::module.prop 閲岃涓嶅埌 version / versionCode"; exit 1; }
           if gh release view "$VER" >/dev/null 2>&1; then
-            echo "::error::Release $VER 已经存在。发新版前请先把 module.prop 的 version 和 versionCode 改大"
+            echo "::error::Release $VER 宸茬粡瀛樺湪銆傚彂鏂扮増鍓嶈鍏堟妸 module.prop 鐨?version 鍜?versionCode 鏀瑰ぇ"
             exit 1
           fi
           echo "ver=$VER" >> "$GITHUB_OUTPUT"
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
 
-      - name: 统一换行符（网页编辑过的文件可能带 Windows 换行）
-        run: |
-          # 在网页上编辑过的文件有可能是 CRLF，而 sh 会直接报错、CI 的打包脚本也会拒绝。
-          # 打包**之前**统一转成 LF（和主项目同一招）。
-          find module -type f \( -name '*.sh' -o -name '*.prop' -o -name '*.list' \
+      - name: 缁熶竴鎹㈣绗︼紙缃戦〉缂栬緫杩囩殑鏂囦欢鍙兘甯?Windows 鎹㈣锛?        run: |
+          # 鍦ㄧ綉椤典笂缂栬緫杩囩殑鏂囦欢鏈夊彲鑳芥槸 CRLF锛岃€?sh 浼氱洿鎺ユ姤閿欍€丆I 鐨勬墦鍖呰剼鏈篃浼氭嫆缁濄€?          # 鎵撳寘**涔嬪墠**缁熶竴杞垚 LF锛堝拰涓婚」鐩悓涓€鎷涳級銆?          find module -type f \( -name '*.sh' -o -name '*.prop' -o -name '*.list' \
             -o -name '*.html' -o -name '*.py' -o -name 'update-binary' -o -name 'updater-script' \) \
             -exec sed -i 's/\r$//' {} +
-          echo "-- 检查还有没有 CR --"
+          echo "-- 妫€鏌ヨ繕鏈夋病鏈?CR --"
           if grep -rlP '\r$' module 2>/dev/null | head -n 5; then
-            echo "::warning::上面这些文件仍带 CR（二进制文件除外，可忽略）"
+            echo "::warning::涓婇潰杩欎簺鏂囦欢浠嶅甫 CR锛堜簩杩涘埗鏂囦欢闄ゅ锛屽彲蹇界暐锛?
           else
-            echo "没有 CR ✓"
+            echo "娌℃湁 CR 鉁?
           fi
 
-      - name: 打 4 个包
+      - name: 鎵?4 涓寘
         run: |
-          # ⚠️ 打包**之前**把本版说明放进 module/changelog.md —— 这是"离线兜底"：
-          #    update.sh 的 changelog 命令优先读网上的 UPDATE-<版本>.md，
-          #    但国内 raw.github 常被墙、jsDelivr 也可能超时；那时代码会退回读
-          #    "$MODDIR/changelog.md"（随模块一起装进来的那份）。
-          #    以前 CI 从不生成这个文件 → 那个兜底**从来没生效过**，
-          #    用户在弱网下点「更新日志」只会看到一片空白。
-          #    放在这里（打 4 个包之前）而不是更早：这样 build-multi.sh 复制
-          #    module/ 时会把它带进每一个变体包。
-          if [ -f "UPDATE-${{ steps.ver.outputs.ver }}.md" ]; then
+          # 鈿狅笍 鎵撳寘**涔嬪墠**鎶婃湰鐗堣鏄庢斁杩?module/changelog.md 鈥斺€?杩欐槸"绂荤嚎鍏滃簳"锛?          #    update.sh 鐨?changelog 鍛戒护浼樺厛璇荤綉涓婄殑 UPDATE-<鐗堟湰>.md锛?          #    浣嗗浗鍐?raw.github 甯歌澧欍€乯sDelivr 涔熷彲鑳借秴鏃讹紱閭ｆ椂浠ｇ爜浼氶€€鍥炶
+          #    "$MODDIR/changelog.md"锛堥殢妯″潡涓€璧疯杩涙潵鐨勯偅浠斤級銆?          #    浠ュ墠 CI 浠庝笉鐢熸垚杩欎釜鏂囦欢 鈫?閭ｄ釜鍏滃簳**浠庢潵娌＄敓鏁堣繃**锛?          #    鐢ㄦ埛鍦ㄥ急缃戜笅鐐广€屾洿鏂版棩蹇椼€嶅彧浼氱湅鍒颁竴鐗囩┖鐧姐€?          #    鏀惧湪杩欓噷锛堟墦 4 涓寘涔嬪墠锛夎€屼笉鏄洿鏃╋細杩欐牱 build-multi.sh 澶嶅埗
+          #    module/ 鏃朵細鎶婂畠甯﹁繘姣忎竴涓彉浣撳寘銆?          if [ -f "UPDATE-${{ steps.ver.outputs.ver }}.md" ]; then
             cp "UPDATE-${{ steps.ver.outputs.ver }}.md" module/changelog.md
-            echo "已放入 module/changelog.md（$(wc -c < module/changelog.md) 字节）作为离线兜底"
+            echo "宸叉斁鍏?module/changelog.md锛?(wc -c < module/changelog.md) 瀛楄妭锛変綔涓虹绾垮厹搴?
           else
-            echo "::warning::仓库里没有 UPDATE-${{ steps.ver.outputs.ver }}.md，离线兜底将缺失（弱网下用户点更新日志会空白）"
+            echo "::warning::浠撳簱閲屾病鏈?UPDATE-${{ steps.ver.outputs.ver }}.md锛岀绾垮厹搴曞皢缂哄け锛堝急缃戜笅鐢ㄦ埛鐐规洿鏂版棩蹇椾細绌虹櫧锛?
           fi
           sh scripts/build-multi.sh module dist
-          echo "---- 产物 ----"
+          echo "---- 浜х墿 ----"
           ls -lh dist/
-          echo "---- 确认离线兜底进了包 ----"
+          echo "---- 纭绂荤嚎鍏滃簳杩涗簡鍖?----"
           for z in dist/*.zip; do
             if unzip -l "$z" | grep -q 'changelog.md'; then
-              echo "  OK  $(basename "$z") 含 changelog.md"
+              echo "  OK  $(basename "$z") 鍚?changelog.md"
             else
-              echo "::error::$(basename "$z") 里没有 changelog.md（离线兜底没进包）"
+              echo "::error::$(basename "$z") 閲屾病鏈?changelog.md锛堢绾垮厹搴曟病杩涘寘锛?
               exit 1
             fi
           done
 
-      - name: 提取本版更新说明（Release 页 + 管理器弹窗都用它）
-        run: |
+      - name: 鎻愬彇鏈増鏇存柊璇存槑锛圧elease 椤?+ 绠＄悊鍣ㄥ脊绐楅兘鐢ㄥ畠锛?        run: |
           set -e
           VER="${{ steps.ver.outputs.ver }}"
-          # ★ 2026-10-17 改：**优先用作者写的发布文案 UPDATE-<版本>.md**
-          #   以前只从 CHANGELOG 抽"## 版本"那一段，而 CHANGELOG 是流水账，
-          #   里面没有「怎么升级」「遇到问题怎么办」这两节 ——
-          #   Release 页面就比作者写的文案少了结尾。
-          if [ -s "UPDATE-$VER.md" ]; then
+          # 鈽?2026-10-17 鏀癸細**浼樺厛鐢ㄤ綔鑰呭啓鐨勫彂甯冩枃妗?UPDATE-<鐗堟湰>.md**
+          #   浠ュ墠鍙粠 CHANGELOG 鎶?## 鐗堟湰"閭ｄ竴娈碉紝鑰?CHANGELOG 鏄祦姘磋处锛?          #   閲岄潰娌℃湁銆屾€庝箞鍗囩骇銆嶃€岄亣鍒伴棶棰樻€庝箞鍔炪€嶈繖涓よ妭 鈥斺€?          #   Release 椤甸潰灏辨瘮浣滆€呭啓鐨勬枃妗堝皯浜嗙粨灏俱€?          if [ -s "UPDATE-$VER.md" ]; then
             cp "UPDATE-$VER.md" dist/notes.md
-            echo "用 UPDATE-$VER.md 作为 Release 说明"
+            echo "鐢?UPDATE-$VER.md 浣滀负 Release 璇存槑"
           else
-            # 按**版本号**取，不按"第一段"取：以后在文件顶部加别的段落也不会串味。
-            awk -v v="## $VER" '
+            # 鎸?*鐗堟湰鍙?*鍙栵紝涓嶆寜"绗竴娈?鍙栵細浠ュ悗鍦ㄦ枃浠堕《閮ㄥ姞鍒殑娈佃惤涔熶笉浼氫覆鍛炽€?            awk -v v="## $VER" '
               $0 == v { on = 1; next }
               on && /^## / { exit }
               on { print }
             ' CHANGELOG.md > dist/notes.md
-            echo "仓库里没有 UPDATE-$VER.md，退回到从 CHANGELOG 抽取"
+            echo "浠撳簱閲屾病鏈?UPDATE-$VER.md锛岄€€鍥炲埌浠?CHANGELOG 鎶藉彇"
           fi
           if [ ! -s dist/notes.md ]; then
-            # 这里必须**直接失败**：没有本版说明 = CHANGELOG 没更新，
-            # 管理器弹窗会是一片空白，不如现在就停下来。
-            echo "::error::CHANGELOG.md 里找不到 '## $VER' 这一段，请先补上再发版"
+            # 杩欓噷蹇呴』**鐩存帴澶辫触**锛氭病鏈夋湰鐗堣鏄?= CHANGELOG 娌℃洿鏂帮紝
+            # 绠＄悊鍣ㄥ脊绐椾細鏄竴鐗囩┖鐧斤紝涓嶅鐜板湪灏卞仠涓嬫潵銆?            echo "::error::CHANGELOG.md 閲屾壘涓嶅埌 '## $VER' 杩欎竴娈碉紝璇峰厛琛ヤ笂鍐嶅彂鐗?
             exit 1
           fi
-          echo "---- 本版说明（$(wc -l < dist/notes.md) 行）----"
+          echo "---- 鏈増璇存槑锛?(wc -l < dist/notes.md) 琛岋級----"
           head -n 3 dist/notes.md
 
-      - name: 建 Release 并挂 4 个包
+      - name: 寤?Release 骞舵寕 4 涓寘
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VER: ${{ steps.ver.outputs.ver }}
@@ -135,93 +116,68 @@ jobs:
           set -e
           gh release create "$VER" \
             --target main \
-            --title "保时捷字体 $VER" \
+            --title "淇濇椂鎹峰瓧浣?$VER" \
             --notes-file dist/notes.md \
             dist/*.zip
 
-      - name: 写回 4 个 update.json（并生成本版短更新日志）
+      - name: 鍐欏洖 4 涓?update.json锛堝苟鐢熸垚鏈増鐭洿鏂版棩蹇楋級
         env:
           VER: ${{ steps.ver.outputs.ver }}
           CODE: ${{ steps.ver.outputs.code }}
         run: |
           set -e
-          # ⚠️ changelog 用 jsDelivr CDN，不要用 raw.githubusercontent.com：
-          #    raw 域名在国内经常被墙，管理器弹窗会显示 "Not Found"（真机踩过）。
-          #    内容指向 CHANGELOG.md（**带完整历史**）——
-          #    update.json 的 changelog 会被管理器弹窗直接显示；
-          #    用户从旧版本升上来时要能看到「我一共得到了什么」。
-          #    （2026-10-15 修：以前指向 UPDATE-<版本>.md，只有本版、没有历史，
-          #      跟下面第 147 行写明的意图自相矛盾 —— 那边一直想给历史，这边只给单版。）
+          # 鈿狅笍 changelog 鐢?jsDelivr CDN锛屼笉瑕佺敤 raw.githubusercontent.com锛?          #    raw 鍩熷悕鍦ㄥ浗鍐呯粡甯歌澧欙紝绠＄悊鍣ㄥ脊绐椾細鏄剧ず "Not Found"锛堢湡鏈鸿俯杩囷級銆?          #    鍐呭鎸囧悜 CHANGELOG.md锛?*甯﹀畬鏁村巻鍙?*锛夆€斺€?          #    update.json 鐨?changelog 浼氳绠＄悊鍣ㄥ脊绐楃洿鎺ユ樉绀猴紱
+          #    鐢ㄦ埛浠庢棫鐗堟湰鍗囦笂鏉ユ椂瑕佽兘鐪嬪埌銆屾垜涓€鍏卞緱鍒颁簡浠€涔堛€嶃€?          #    锛?026-10-15 淇細浠ュ墠鎸囧悜 UPDATE-<鐗堟湰>.md锛屽彧鏈夋湰鐗堛€佹病鏈夊巻鍙诧紝
+          #      璺熶笅闈㈢ 147 琛屽啓鏄庣殑鎰忓浘鑷浉鐭涚浘 鈥斺€?閭ｈ竟涓€鐩存兂缁欏巻鍙诧紝杩欒竟鍙粰鍗曠増銆傦級
           #
-          # ⚠️ 这里**不要用 `head -n 20 dist/notes.md` 覆盖**（2026-10-13 订正）：
-          #    · "20 行"从来不是显示上限 —— 管理器读的是**这个文件本身**，
-          #      WebUI 那条路是 `update.sh changelog` 的 `head -c 30000`（3 万字符）+ 可滚动；
-          #    · 所以按 20 行切只会把说明**断在半句话上**（真机上就是这样，很难看）；
-          #    · 而且本项目希望在弹窗里**连历史版本一起给用户看**（从 v3.5 直接升上来的用户
-          #      需要知道"我从 3.5 到 3.9 都得到了什么"），那份文件手写在仓库里。
-          #    现在的规则：**仓库里已经有 UPDATE-<版本>.md 就原样保留**；
-          #    没有才用本版说明兜底生成（保证绝不会出现"弹窗空白"）。
-          if [ -s "UPDATE-$VER.md" ]; then
-            echo "UPDATE-$VER.md 已存在于仓库（$(wc -l < "UPDATE-$VER.md") 行 / $(wc -c < "UPDATE-$VER.md") 字符）—— 原样保留，不覆盖"
+          # 鈿狅笍 杩欓噷**涓嶈鐢?`head -n 20 dist/notes.md` 瑕嗙洊**锛?026-10-13 璁㈡锛夛細
+          #    路 "20 琛?浠庢潵涓嶆槸鏄剧ず涓婇檺 鈥斺€?绠＄悊鍣ㄨ鐨勬槸**杩欎釜鏂囦欢鏈韩**锛?          #      WebUI 閭ｆ潯璺槸 `update.sh changelog` 鐨?`head -c 30000`锛? 涓囧瓧绗︼級+ 鍙粴鍔紱
+          #    路 鎵€浠ユ寜 20 琛屽垏鍙細鎶婅鏄?*鏂湪鍗婂彞璇濅笂**锛堢湡鏈轰笂灏辨槸杩欐牱锛屽緢闅剧湅锛夛紱
+          #    路 鑰屼笖鏈」鐩笇鏈涘湪寮圭獥閲?*杩炲巻鍙茬増鏈竴璧风粰鐢ㄦ埛鐪?*锛堜粠 v3.5 鐩存帴鍗囦笂鏉ョ殑鐢ㄦ埛
+          #      闇€瑕佺煡閬?鎴戜粠 3.5 鍒?3.9 閮藉緱鍒颁簡浠€涔?锛夛紝閭ｄ唤鏂囦欢鎵嬪啓鍦ㄤ粨搴撻噷銆?          #    鐜板湪鐨勮鍒欙細**浠撳簱閲屽凡缁忔湁 UPDATE-<鐗堟湰>.md 灏卞師鏍蜂繚鐣?*锛?          #    娌℃湁鎵嶇敤鏈増璇存槑鍏滃簳鐢熸垚锛堜繚璇佺粷涓嶄細鍑虹幇"寮圭獥绌虹櫧"锛夈€?          if [ -s "UPDATE-$VER.md" ]; then
+            echo "UPDATE-$VER.md 宸插瓨鍦ㄤ簬浠撳簱锛?(wc -l < "UPDATE-$VER.md") 琛?/ $(wc -c < "UPDATE-$VER.md") 瀛楃锛夆€斺€?鍘熸牱淇濈暀锛屼笉瑕嗙洊"
           else
             cp dist/notes.md "UPDATE-$VER.md"
-            echo "仓库里没有 UPDATE-$VER.md，已用 dist/notes.md 兜底生成（$(wc -l < "UPDATE-$VER.md") 行）"
+            echo "浠撳簱閲屾病鏈?UPDATE-$VER.md锛屽凡鐢?dist/notes.md 鍏滃簳鐢熸垚锛?(wc -l < "UPDATE-$VER.md") 琛岋級"
           fi
           _LEN=$(wc -c < "UPDATE-$VER.md")
           if [ "$_LEN" -gt 60000 ]; then
-            echo "::warning::UPDATE-$VER.md 有 $_LEN 字节，超过 update.sh 的 60000 显示上限（注意 -c 是**字节**，中文一个字占 3 字节），用户会看不全"
+            echo "::warning::UPDATE-$VER.md 鏈?$_LEN 瀛楄妭锛岃秴杩?update.sh 鐨?60000 鏄剧ず涓婇檺锛堟敞鎰?-c 鏄?*瀛楄妭**锛屼腑鏂囦竴涓瓧鍗?3 瀛楄妭锛夛紝鐢ㄦ埛浼氱湅涓嶅叏"
           fi
           while IFS='|' read -r key id zipname upfile sum; do
             [ -n "$key" ] || continue
             printf '{\n  "version": "%s",\n  "versionCode": %s,\n  "zipUrl": "%s/%s/releases/download/%s/%s",\n  "changelog": "https://cdn.jsdelivr.net/gh/%s@main/CHANGELOG.md",\n  "sha256": "%s"\n}\n' \
               "$VER" "$CODE" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$VER" "$zipname" \
               "$GITHUB_REPOSITORY" "$sum" > "$upfile"
-            echo "已写 $upfile -> $zipname ($sum)"
+            echo "宸插啓 $upfile -> $zipname ($sum)"
           done < dist/sha256.txt
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add update*.json "UPDATE-$VER.md"
-          git commit -m "chore: 更新 update.json / UPDATE-$VER.md（$VER / $CODE）" || echo "没有变化"
-          # ⚠️ 这一步要是失败，update.json 就永远停在旧版本，**所有用户都收不到更新**。
-          #    而"你正在上传文件"这类并发提交会把推送顶掉（non-fast-forward）——
-          #    主项目 v1.0.5 发版时真出过这个事（当时没有重试，只能手动补）。
-          #    所以：推 main 用显式 refspec（checkout 出来可能是游离头），失败就 rebase 重试。
-          ok=0
+          git commit -m "chore: 鏇存柊 update.json / UPDATE-$VER.md锛?VER / $CODE锛? || echo "娌℃湁鍙樺寲"
+          # 鈿狅笍 杩欎竴姝ヨ鏄け璐ワ紝update.json 灏辨案杩滃仠鍦ㄦ棫鐗堟湰锛?*鎵€鏈夌敤鎴烽兘鏀朵笉鍒版洿鏂?*銆?          #    鑰?浣犳鍦ㄤ笂浼犳枃浠?杩欑被骞跺彂鎻愪氦浼氭妸鎺ㄩ€侀《鎺夛紙non-fast-forward锛夆€斺€?          #    涓婚」鐩?v1.0.5 鍙戠増鏃剁湡鍑鸿繃杩欎釜浜嬶紙褰撴椂娌℃湁閲嶈瘯锛屽彧鑳芥墜鍔ㄨˉ锛夈€?          #    鎵€浠ワ細鎺?main 鐢ㄦ樉寮?refspec锛坈heckout 鍑烘潵鍙兘鏄父绂诲ご锛夛紝澶辫触灏?rebase 閲嶈瘯銆?          ok=0
           for i in 1 2 3 4 5; do
             if git push origin HEAD:main; then ok=1; break; fi
-            echo "推送失败，第 $i 次重试..."
+            echo "鎺ㄩ€佸け璐ワ紝绗?$i 娆￠噸璇?.."
             git pull --rebase origin main || true
             sleep 5
           done
           if [ "$ok" != 1 ]; then
-            # 重试都失败：把 Release 收回去，这样修好之后能直接重跑工作流
-            # （否则重跑会在"Release 已经存在"那一步就退出）
-            echo "::error::update.json 没能推上去 —— 用户收不到更新。已撤回 Release，修好后重跑本工作流即可"
+            # 閲嶈瘯閮藉け璐ワ細鎶?Release 鏀跺洖鍘伙紝杩欐牱淇ソ涔嬪悗鑳界洿鎺ラ噸璺戝伐浣滄祦
+            # 锛堝惁鍒欓噸璺戜細鍦?Release 宸茬粡瀛樺湪"閭ｄ竴姝ュ氨閫€鍑猴級
+            echo "::error::update.json 娌¤兘鎺ㄤ笂鍘?鈥斺€?鐢ㄦ埛鏀朵笉鍒版洿鏂般€傚凡鎾ゅ洖 Release锛屼慨濂藉悗閲嶈窇鏈伐浣滄祦鍗冲彲"
             gh release delete "$VER" --yes --cleanup-tag || true
             exit 1
           fi
 
-      - name: 主动刷新 CDN 缓存（重试 + 自查，让用户尽快收到更新）
-        env:
+      - name: 涓诲姩鍒锋柊 CDN 缂撳瓨锛堥噸璇?+ 鑷煡锛岃鐢ㄦ埛灏藉揩鏀跺埌鏇存柊锛?        env:
           VER: ${{ steps.ver.outputs.ver }}
         run: |
-          # 更新地址走 jsDelivr（cdn.jsdelivr.net/gh/...@main/...）。不刷缓存的话，
-          # 刚发完版用户点「检查更新」可能还是旧版本 —— 表现成"明明发了新版却收不到"。
-          #
-          # ⚠️ jsDelivr 有**两层**缓存（主项目 2026-10-12 踩了三轮才搞清，本项目照搬）：
-          #   · 文件内容层：purge 的语义是"删这份缓存、下次回源"，这一层**有效**；
-          #   · **main 分支名 → 哪个提交** 的解析缓存：purge **清不掉**它 ——
-          #     所以有时 purge 完回源拿到的还是旧内容（别名还指着旧提交）。
-          #   主项目发 1.0.8 时真遇到：CI 的 purge 那步 success，但 CDN 仍给 1.0.7，
-          #   手动再 purge 一次才跳过去。
-          # 所以这里改成**多轮重试 + 每轮自查**：能刷到就提前结束；刷不到只告警、不当失败
-          #   （CDN 抖动不该让发版失败；最长约 12 小时它会自愈）。
-          #
-          # ⚠️ 本项目有 **4 条更新通道**（三合一 + 3 个单色包），各读自己那份账本 ——
-          #    所以每轮要把 4 个 update*.json **全部** purge，并且**逐个回读自查**：
-          #    只查 update.json 的话，单色包那三条可能还停在旧版本。
-          FILES="update.json update-none.json update-colon.json update-flair.json UPDATE-$VER.md CHANGELOG.md README.md"
+          # 鏇存柊鍦板潃璧?jsDelivr锛坈dn.jsdelivr.net/gh/...@main/...锛夈€備笉鍒风紦瀛樼殑璇濓紝
+          # 鍒氬彂瀹岀増鐢ㄦ埛鐐广€屾鏌ユ洿鏂般€嶅彲鑳借繕鏄棫鐗堟湰 鈥斺€?琛ㄧ幇鎴?鏄庢槑鍙戜簡鏂扮増鍗存敹涓嶅埌"銆?          #
+          # 鈿狅笍 jsDelivr 鏈?*涓ゅ眰**缂撳瓨锛堜富椤圭洰 2026-10-12 韪╀簡涓夎疆鎵嶆悶娓咃紝鏈」鐩収鎼級锛?          #   路 鏂囦欢鍐呭灞傦細purge 鐨勮涔夋槸"鍒犺繖浠界紦瀛樸€佷笅娆″洖婧?锛岃繖涓€灞?*鏈夋晥**锛?          #   路 **main 鍒嗘敮鍚?鈫?鍝釜鎻愪氦** 鐨勮В鏋愮紦瀛橈細purge **娓呬笉鎺?*瀹?鈥斺€?          #     鎵€浠ユ湁鏃?purge 瀹屽洖婧愭嬁鍒扮殑杩樻槸鏃у唴瀹癸紙鍒悕杩樻寚鐫€鏃ф彁浜わ級銆?          #   涓婚」鐩彂 1.0.8 鏃剁湡閬囧埌锛欳I 鐨?purge 閭ｆ success锛屼絾 CDN 浠嶇粰 1.0.7锛?          #   鎵嬪姩鍐?purge 涓€娆℃墠璺宠繃鍘汇€?          # 鎵€浠ヨ繖閲屾敼鎴?*澶氳疆閲嶈瘯 + 姣忚疆鑷煡**锛氳兘鍒峰埌灏辨彁鍓嶇粨鏉燂紱鍒蜂笉鍒板彧鍛婅銆佷笉褰撳け璐?          #   锛圕DN 鎶栧姩涓嶈璁╁彂鐗堝け璐ワ紱鏈€闀跨害 12 灏忔椂瀹冧細鑷剤锛夈€?          #
+          # 鈿狅笍 鏈」鐩湁 **4 鏉℃洿鏂伴€氶亾**锛堜笁鍚堜竴 + 3 涓崟鑹插寘锛夛紝鍚勮鑷繁閭ｄ唤璐︽湰 鈥斺€?          #    鎵€浠ユ瘡杞鎶?4 涓?update*.json **鍏ㄩ儴** purge锛屽苟涓?*閫愪釜鍥炶鑷煡**锛?          #    鍙煡 update.json 鐨勮瘽锛屽崟鑹插寘閭ｄ笁鏉″彲鑳借繕鍋滃湪鏃х増鏈€?          FILES="update.json update-none.json update-colon.json update-flair.json UPDATE-$VER.md CHANGELOG.md README.md"
           MINE="update.json update-none.json update-colon.json update-flair.json"
           ok=0
           for i in 1 2 3 4 5 6; do
@@ -233,18 +189,18 @@ jobs:
             for f in $MINE; do
               GOT=$(curl -sS --max-time 25 "https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@main/$f" 2>/dev/null \
                     | sed -n 's/.*"version"[^"]*"\([^"]*\)".*/\1/p' | head -n1)
-              [ "$GOT" = "$VER" ] || bad="$bad $f=${GOT:-读不到}"
+              [ "$GOT" = "$VER" ] || bad="$bad $f=${GOT:-璇讳笉鍒皚"
             done
             if [ -z "$bad" ]; then
-              echo "第 $i 轮：4 条通道都已刷新到 $VER"
+              echo "绗?$i 杞細4 鏉￠€氶亾閮藉凡鍒锋柊鍒?$VER"
               ok=1; break
             fi
-            echo "第 $i 轮：还没跟上 ——$bad（期望 $VER）"
+            echo "绗?$i 杞細杩樻病璺熶笂 鈥斺€?bad锛堟湡鏈?$VER锛?
           done
           if [ "$ok" = 1 ]; then
-            echo "CDN 已刷新：用户现在检查更新就能看到 $VER"
+            echo "CDN 宸插埛鏂帮細鐢ㄦ埛鐜板湪妫€鏌ユ洿鏂板氨鑳界湅鍒?$VER"
           else
-            echo "::warning::CDN 还没完全跟上（jsDelivr 的 main 别名缓存，最长约 12 小时自愈）。"
-            echo "  · 不影响手动下载安装（Release 页那条路不走 CDN）；"
-            echo "  · 不影响包与账本的正确性（仓库里已经是对的）。"
+            echo "::warning::CDN 杩樻病瀹屽叏璺熶笂锛坖sDelivr 鐨?main 鍒悕缂撳瓨锛屾渶闀跨害 12 灏忔椂鑷剤锛夈€?
+            echo "  路 涓嶅奖鍝嶆墜鍔ㄤ笅杞藉畨瑁咃紙Release 椤甸偅鏉¤矾涓嶈蛋 CDN锛夛紱"
+            echo "  路 涓嶅奖鍝嶅寘涓庤处鏈殑姝ｇ‘鎬э紙浠撳簱閲屽凡缁忔槸瀵圭殑锛夈€?
           fi
