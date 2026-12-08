@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810">
+<!-- 想换字体：把 style 里的 font-family 换成你的字体名；文字可编辑 -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#070606"/>
+    <stop offset="0.55" stop-color="#0d0809"/>
+    <stop offset="1" stop-color="#18070a"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff3347"/>
+    <stop offset="1" stop-color="#b30f20"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.7" cy="0.2" r="0.7">
+    <stop offset="0" stop-color="#ff2d3f" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#ff2d3f" stop-opacity="0"/>
+  </radialGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M0,0 L8,3 L0,6 Z" fill="#ff2d3f"/>
+  </marker>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #f5f1f1; }
+    .t { font-weight: 700; }
+    .m { fill: #a79d9d; }
+    .r { fill: #ff2d3f; }
+    .g { fill: #7ee2a8; }
+  </style>
+</defs>
+<rect width="1440" height="810" fill="url(#bg)"/>
+<circle cx="1280" cy="120" r="360" fill="url(#glow)"/>
+<polygon points="0,0 300,0 110,810 0,810" fill="#1a070a" opacity=".7"/>
+<polygon points="1440,0 1180,0 1360,810 1440,810" fill="#23080c" opacity=".65"/>
+<line x1="0" y1="808" x2="1440" y2="808" stroke="url(#red)" stroke-width="4"/>
+<rect x="72" y="48" width="360" height="42" rx="8" fill="#2a1115" stroke="#ff2d3f" stroke-width="1"/>
+<text x="88" y="76" font-size="17" fill="#ffb3bb" font-weight="500" text-anchor="start">REAL SLOTS</text>
+<rect x="456" y="48" width="330" height="42" rx="8" fill="#161011" stroke="#513136" stroke-width="1"/>
+<text x="472" y="76" font-size="17" fill="#a79d9d" font-weight="500" text-anchor="start">NO HARDCODED LIST</text>
+<text x="72" y="155" font-size="52" fill="#f5f1f1" font-weight="700" text-anchor="start">Slot discovery: don't assume /system/fonts</text>
+<text x="74" y="202" font-size="22" fill="#ff2d3f" font-weight="600" text-anchor="start">XML + verified ROM lists + vendor rules; keep only real slots</text>
+<line x1="72" y1="236" x2="1368" y2="236" stroke="#342124" stroke-width="1.4"/><rect x="72" y="300" width="260" height="160" rx="18" fill="#121011" stroke="#3b2428" stroke-width="1.4"/><text x="94" y="340" font-size="20" fill="#f5f1f1" font-weight="600" text-anchor="start">System font config</text><text x="94" y="382" font-size="17" fill="#a79d9d" font-weight="400" text-anchor="start">fonts.xml main families</text><rect x="362" y="300" width="260" height="160" rx="18" fill="#121011" stroke="#3b2428" stroke-width="1.4"/><text x="384" y="340" font-size="20" fill="#f5f1f1" font-weight="600" text-anchor="start">Verified ROM lists</text><text x="384" y="382" font-size="17" fill="#a79d9d" font-weight="400" text-anchor="start">HyperOS / ColorOS / Flyme</text><rect x="652" y="300" width="260" height="160" rx="18" fill="#121011" stroke="#3b2428" stroke-width="1.4"/><text x="674" y="340" font-size="20" fill="#f5f1f1" font-weight="600" text-anchor="start">Vendor naming rules</text><text x="674" y="382" font-size="17" fill="#a79d9d" font-weight="400" text-anchor="start">my_product / oplus_product</text><line x1="332" y1="380" x2="362" y2="380" stroke="#ff2d3f" stroke-width="3" marker-end="url(#arrow)"/><line x1="622" y1="380" x2="652" y2="380" stroke="#ff2d3f" stroke-width="3" marker-end="url(#arrow)"/><rect x="960" y="300" width="408" height="330" rx="18" fill="#130e0f" stroke="#4b2028" stroke-width="1.4"/><text x="992" y="344" font-size="23" fill="#ff2d3f" font-weight="700" text-anchor="start">After filtering</text><circle cx="1000" cy="392" r="4" fill="#ff2d3f"/><text x="1018" y="398" font-size="17" fill="#f5f1f1" font-weight="400" text-anchor="start">Keep real files only</text><circle cx="1000" cy="438" r="4" fill="#ff2d3f"/><text x="1018" y="444" font-size="17" fill="#f5f1f1" font-weight="400" text-anchor="start">Exclude symlinks</text><circle cx="1000" cy="484" r="4" fill="#ff2d3f"/><text x="1018" y="490" font-size="17" fill="#f5f1f1" font-weight="400" text-anchor="start">Exclude system dirs</text><circle cx="1000" cy="530" r="4" fill="#ff2d3f"/><text x="1018" y="536" font-size="17" fill="#f5f1f1" font-weight="400" text-anchor="start">Exclude risky slots</text><circle cx="1000" cy="576" r="4" fill="#ff2d3f"/><text x="1018" y="582" font-size="17" fill="#f5f1f1" font-weight="400" text-anchor="start">Discover unknown partitions</text><text x="72" y="560" font-size="18" fill="#a79d9d" font-weight="400" text-anchor="start">Keep: CJK / Emoji / serif / mono / clock / display / italic</text><text x="72" y="604" font-size="18" fill="#a79d9d" font-weight="400" text-anchor="start">Replace all: disable keep switches in Advanced.</text><rect x="72" y="680" width="1296" height="60" rx="12" fill="#1a0e11" stroke="#4b2028" stroke-width="1.4"/><text x="102" y="720" font-size="18" fill="#ff2d3f" font-weight="400" text-anchor="start">v2.0 mapped every slot to /system/fonts and missed /product/fonts. v3.0 maps real paths.</text>
+</svg>
