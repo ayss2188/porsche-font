@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810">
+<!-- 想换字体：把 style 里的 font-family 换成你的字体名；文字可编辑 -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#070606"/>
+    <stop offset="0.55" stop-color="#0d0809"/>
+    <stop offset="1" stop-color="#18070a"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff3347"/>
+    <stop offset="1" stop-color="#b30f20"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.7" cy="0.2" r="0.7">
+    <stop offset="0" stop-color="#ff2d3f" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#ff2d3f" stop-opacity="0"/>
+  </radialGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M0,0 L8,3 L0,6 Z" fill="#ff2d3f"/>
+  </marker>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #f5f1f1; }
+    .t { font-weight: 700; }
+    .m { fill: #a79d9d; }
+    .r { fill: #ff2d3f; }
+    .g { fill: #7ee2a8; }
+  </style>
+</defs>
+<rect width="1440" height="810" fill="url(#bg)"/>
+<circle cx="1280" cy="120" r="360" fill="url(#glow)"/>
+<polygon points="0,0 300,0 110,810 0,810" fill="#1a070a" opacity=".7"/>
+<polygon points="1440,0 1180,0 1360,810 1440,810" fill="#23080c" opacity=".65"/>
+<line x1="0" y1="808" x2="1440" y2="808" stroke="url(#red)" stroke-width="4"/>
+<rect x="72" y="48" width="360" height="42" rx="8" fill="#2a1115" stroke="#ff2d3f" stroke-width="1"/>
+<text x="88" y="76" font-size="17" fill="#ffb3bb" font-weight="500" text-anchor="start">8 PACKAGES</text>
+<rect x="456" y="48" width="330" height="42" rx="8" fill="#161011" stroke="#513136" stroke-width="1"/>
+<text x="472" y="76" font-size="17" fill="#a79d9d" font-weight="500" text-anchor="start">CHOOSE BY STAGE</text>
+<text x="72" y="155" font-size="52" fill="#f5f1f1" font-weight="700" text-anchor="start">Full / lite: don't install wrong</text>
+<text x="74" y="202" font-size="22" fill="#ff2d3f" font-weight="600" text-anchor="start">Full for first install; lite only for 4.6.0+</text>
+<line x1="72" y1="236" x2="1368" y2="236" stroke="#342124" stroke-width="1.4"/><rect x="72" y="290" width="620" height="340" rx="18" fill="#121011" stroke="#3b2428" stroke-width="1.4"/><text x="102" y="340" font-size="22" fill="#ff2d3f" font-weight="700" text-anchor="start">Full (first install / 4.5.x upgrade)</text><text x="102" y="390" font-size="18" fill="#f5f1f1" font-weight="400" text-anchor="start">multi: ~83MB, three themes</text>
+<text x="102" y="432" font-size="18" fill="#f5f1f1" font-weight="400" text-anchor="start">718 / 911 / GT3: ~28MB</text>
+<text x="102" y="474" font-size="18" fill="#f5f1f1" font-weight="400" text-anchor="start">Built-in fonts</text>
+<text x="102" y="516" font-size="18" fill="#f5f1f1" font-weight="400" text-anchor="start">Cannot install lite directly</text><rect x="748" y="290" width="620" height="340" rx="18" fill="#121011" stroke="#3b2428" stroke-width="1.4"/><text x="778" y="340" font-size="22" fill="#ffb45e" font-weight="700" text-anchor="start">lite (4.6.0+ update)</text><text x="778" y="390" font-size="18" fill="#f5f1f1" font-weight="400" text-anchor="start">~1.1MB</text>
+<text x="778" y="432" font-size="18" fill="#f5f1f1" font-weight="400" text-anchor="start">No built-in fonts</text>
+<text x="778" y="474" font-size="18" fill="#f5f1f1" font-weight="400" text-anchor="start">Module code only</text>
+<text x="778" y="516" font-size="18" fill="#f5f1f1" font-weight="400" text-anchor="start">Keeps themes and font pack</text><line x1="692" y1="460" x2="748" y2="460" stroke="#ff2d3f" stroke-width="3" marker-end="url(#arrow)"/><rect x="72" y="680" width="1296" height="60" rx="12" fill="#1a0e11" stroke="#4b2028" stroke-width="1.4"/><text x="102" y="720" font-size="18" fill="#ff2d3f" font-weight="400" text-anchor="start">Install one of the four; full and lite share module ID and update channel.</text>
+</svg>
