@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810">
+<!-- 想换字体：把 style 里的 font-family 换成你的字体名；文字可编辑 -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#070606"/>
+    <stop offset="0.55" stop-color="#0d0809"/>
+    <stop offset="1" stop-color="#18070a"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff3347"/>
+    <stop offset="1" stop-color="#b30f20"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.7" cy="0.2" r="0.7">
+    <stop offset="0" stop-color="#ff2d3f" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#ff2d3f" stop-opacity="0"/>
+  </radialGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M0,0 L8,3 L0,6 Z" fill="#ff2d3f"/>
+  </marker>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #f5f1f1; }
+    .t { font-weight: 700; }
+    .m { fill: #a79d9d; }
+    .r { fill: #ff2d3f; }
+    .g { fill: #7ee2a8; }
+  </style>
+</defs>
+<rect width="1440" height="810" fill="url(#bg)"/>
+<circle cx="1280" cy="120" r="360" fill="url(#glow)"/>
+<polygon points="0,0 300,0 110,810 0,810" fill="#1a070a" opacity=".7"/>
+<polygon points="1440,0 1180,0 1360,810 1440,810" fill="#23080c" opacity=".65"/>
+<line x1="0" y1="808" x2="1440" y2="808" stroke="url(#red)" stroke-width="4"/>
+<rect x="72" y="48" width="360" height="42" rx="8" fill="#2a1115" stroke="#ff2d3f" stroke-width="1"/>
+<text x="88" y="76" font-size="17" fill="#ffb3bb" font-weight="500" text-anchor="start">TROUBLESHOOTING</text>
+<rect x="456" y="48" width="330" height="42" rx="8" fill="#161011" stroke="#513136" stroke-width="1"/>
+<text x="472" y="76" font-size="17" fill="#a79d9d" font-weight="500" text-anchor="start">RECOVERY</text>
+<text x="72" y="155" font-size="52" fill="#f5f1f1" font-weight="700" text-anchor="start">Font not restored after temporary root?</text>
+<text x="74" y="202" font-size="22" fill="#ff2d3f" font-weight="600" text-anchor="start">Don't reflash; follow the order</text>
+<line x1="72" y1="236" x2="1368" y2="236" stroke="#342124" stroke-width="1.4"/><rect x="72" y="280" width="1296" height="105" rx="18" fill="#121011" stroke="#3b2428" stroke-width="1.4"/><circle cx="128" cy="332" r="26" fill="#261114" stroke="#ff2d3f" stroke-width="2"/><text x="128" y="342" font-size="22" fill="#ff2d3f" font-weight="700" text-anchor="middle">1</text><text x="178" y="318" font-size="23" fill="#f5f1f1" font-weight="700" text-anchor="start">Reboot once</text><text x="178" y="352" font-size="17" fill="#a79d9d" font-weight="400" text-anchor="start">Temporary root is gone after reboot</text>
+<text x="178" y="378" font-size="17" fill="#a79d9d" font-weight="400" text-anchor="start">bind mount is gone too</text><rect x="72" y="405" width="1296" height="105" rx="18" fill="#121011" stroke="#3b2428" stroke-width="1.4"/><circle cx="128" cy="457" r="26" fill="#261114" stroke="#ff2d3f" stroke-width="2"/><text x="128" y="467" font-size="22" fill="#ff2d3f" font-weight="700" text-anchor="middle">2</text><text x="178" y="443" font-size="23" fill="#f5f1f1" font-weight="700" text-anchor="start">Switch system font to default</text><text x="178" y="477" font-size="17" fill="#a79d9d" font-weight="400" text-anchor="start">Settings → Display → Font</text>
+<text x="178" y="503" font-size="17" fill="#a79d9d" font-weight="400" text-anchor="start">Choose the system default</text><rect x="72" y="530" width="1296" height="105" rx="18" fill="#121011" stroke="#3b2428" stroke-width="1.4"/><circle cx="128" cy="582" r="26" fill="#261114" stroke="#ff2d3f" stroke-width="2"/><text x="128" y="592" font-size="22" fill="#ff2d3f" font-weight="700" text-anchor="middle">3</text><text x="178" y="568" font-size="23" fill="#f5f1f1" font-weight="700" text-anchor="start">Reset theme font</text><text x="178" y="602" font-size="17" fill="#a79d9d" font-weight="400" text-anchor="start">If a separate theme font was set</text>
+<text x="178" y="628" font-size="17" fill="#a79d9d" font-weight="400" text-anchor="start">Restore default theme font</text><rect x="72" y="655" width="1296" height="105" rx="18" fill="#121011" stroke="#3b2428" stroke-width="1.4"/><circle cx="128" cy="707" r="26" fill="#261114" stroke="#ff2d3f" stroke-width="2"/><text x="128" y="717" font-size="22" fill="#ff2d3f" font-weight="700" text-anchor="middle">4</text><text x="178" y="693" font-size="23" fill="#f5f1f1" font-weight="700" text-anchor="start">Still broken? Report it</text><text x="178" y="727" font-size="17" fill="#a79d9d" font-weight="400" text-anchor="start">Device / ROM / module version</text>
+<text x="178" y="753" font-size="17" fill="#a79d9d" font-weight="400" text-anchor="start">Diagnostics</text>
+</svg>
