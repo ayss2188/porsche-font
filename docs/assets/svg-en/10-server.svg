@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810">
+<!-- 想换字体：把 style 里的 font-family 换成你的字体名；文字可编辑 -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#070606"/>
+    <stop offset="0.55" stop-color="#0d0809"/>
+    <stop offset="1" stop-color="#18070a"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff3347"/>
+    <stop offset="1" stop-color="#b30f20"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.7" cy="0.2" r="0.7">
+    <stop offset="0" stop-color="#ff2d3f" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#ff2d3f" stop-opacity="0"/>
+  </radialGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M0,0 L8,3 L0,6 Z" fill="#ff2d3f"/>
+  </marker>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #f5f1f1; }
+    .t { font-weight: 700; }
+    .m { fill: #a79d9d; }
+    .r { fill: #ff2d3f; }
+    .g { fill: #7ee2a8; }
+  </style>
+</defs>
+<rect width="1440" height="810" fill="url(#bg)"/>
+<circle cx="1280" cy="120" r="360" fill="url(#glow)"/>
+<polygon points="0,0 300,0 110,810 0,810" fill="#1a070a" opacity=".7"/>
+<polygon points="1440,0 1180,0 1360,810 1440,810" fill="#23080c" opacity=".65"/>
+<line x1="0" y1="808" x2="1440" y2="808" stroke="url(#red)" stroke-width="4"/>
+<rect x="72" y="48" width="360" height="42" rx="8" fill="#2a1115" stroke="#ff2d3f" stroke-width="1"/>
+<text x="88" y="76" font-size="17" fill="#ffb3bb" font-weight="500" text-anchor="start">INFRASTRUCTURE</text>
+<rect x="456" y="48" width="330" height="42" rx="8" fill="#161011" stroke="#513136" stroke-width="1"/>
+<text x="472" y="76" font-size="17" fill="#a79d9d" font-weight="500" text-anchor="start">ALIYUN</text>
+<text x="72" y="155" font-size="52" fill="#f5f1f1" font-weight="700" text-anchor="start">Server: China first, overseas fallback</text>
+<text x="74" y="202" font-size="22" fill="#ff2d3f" font-weight="600" text-anchor="start">Core font features stay local; network only for updates, community and reports</text>
+<line x1="72" y1="236" x2="1368" y2="236" stroke="#342124" stroke-width="1.4"/><rect x="72" y="300" width="270" height="200" rx="18" fill="#161011" stroke="#3b2428" stroke-width="1.4"/><text x="102" y="346" font-size="24" fill="#f5f1f1" font-weight="700" text-anchor="start">Phone / WebUI</text><text x="102" y="396" font-size="18" fill="#a79d9d" font-weight="400" text-anchor="start">System fonts</text>
+<text x="102" y="428" font-size="18" fill="#a79d9d" font-weight="400" text-anchor="start">Hook injection</text>
+<text x="102" y="460" font-size="18" fill="#a79d9d" font-weight="400" text-anchor="start">App profiles</text><rect x="462" y="280" width="400" height="360" rx="18" fill="#11201a" stroke="#235643" stroke-width="1.4"/><text x="492" y="326" font-size="24" fill="#7ee2a8" font-weight="700" text-anchor="start">CHINA FIRST</text><text x="492" y="380" font-size="18" fill="#f5f1f1" font-weight="400" text-anchor="start">ALIYUN OSS</text>
+<text x="492" y="418" font-size="18" fill="#f5f1f1" font-weight="400" text-anchor="start">Module mirror / manifest</text>
+<text x="492" y="456" font-size="18" fill="#f5f1f1" font-weight="400" text-anchor="start">Aliyun Function Compute</text>
+<text x="492" y="494" font-size="18" fill="#f5f1f1" font-weight="400" text-anchor="start">Diagnostics receiver</text><rect x="982" y="280" width="386" height="360" rx="18" fill="#1a1013" stroke="#4b2028" stroke-width="1.4"/><text x="1012" y="326" font-size="24" fill="#ff8a96" font-weight="700" text-anchor="start">OVERSEAS FALLBACK</text><text x="1012" y="380" font-size="17" fill="#f5f1f1" font-weight="400" text-anchor="start">Cloudflare Worker / D1</text>
+<text x="1012" y="416" font-size="17" fill="#f5f1f1" font-weight="400" text-anchor="start">Community API / votes</text>
+<text x="1012" y="452" font-size="17" fill="#f5f1f1" font-weight="400" text-anchor="start">Cloudflare R2</text>
+<text x="1012" y="488" font-size="17" fill="#f5f1f1" font-weight="400" text-anchor="start">Backup report upload</text>
+<text x="1012" y="524" font-size="17" fill="#f5f1f1" font-weight="400" text-anchor="start">GitHub / Release</text><line x1="342" y1="400" x2="462" y2="400" stroke="#ff2d3f" stroke-width="3" marker-end="url(#arrow)"/><line x1="862" y1="400" x2="982" y2="400" stroke="#ff2d3f" stroke-width="3" marker-end="url(#arrow)"/><rect x="72" y="680" width="1296" height="60" rx="12" fill="#1a0e11" stroke="#4b2028" stroke-width="1.4"/><text x="102" y="720" font-size="18" fill="#ff2d3f" font-weight="400" text-anchor="start">Some users cannot reach overseas services; China mirrors and netdisks stay available.</text>
+</svg>
