@@ -10,7 +10,10 @@
 Magisk · KernelSU · SukiSU · APatch 通用  
 Google 兼容 · FontBridge Hook · 应用字体适配 · 在线更新
 
-<br>
+<a href="README.md"><img src="https://img.shields.io/badge/简体中文-当前-dc2626?style=flat-square" alt="简体中文"></a>
+<a href="README_en.md"><img src="https://img.shields.io/badge/English-Read-111827?style=flat-square" alt="English"></a>
+
+<br><br>
 
 <a href="https://github.com/ayss2188/porsche-font/releases/latest"><img src="https://img.shields.io/github/v/release/ayss2188/porsche-font?style=flat-square&label=Release&color=dc2626&logo=github&logoColor=white" alt="Release"></a>
 <a href="https://github.com/ayss2188/porsche-font/stargazers"><img src="https://img.shields.io/github/stars/ayss2188/porsche-font?style=flat-square&label=Stars&color=0ea5e9&logo=github&logoColor=white" alt="Stars"></a>
