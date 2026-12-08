@@ -2,8 +2,6 @@
 
 <div align="center">
 
-<img src="docs/assets/01-profiles.jpg" alt="保时捷字体：三套配色" width="100%">
-
 # 保时捷字体模块
 
 **718 素装 · 911 经典 · GT3 烈焰**  
@@ -27,8 +25,11 @@ Google 兼容 · FontBridge Hook · 应用字体适配 · 在线更新
 <a href="#quickstart"><img src="https://img.shields.io/badge/🚀_快速开始-0f172a?style=for-the-badge" alt="快速开始"></a>
 <a href="#core"><img src="https://img.shields.io/badge/🧩_核心机制-0f172a?style=for-the-badge" alt="核心机制"></a>
 <a href="#packages"><img src="https://img.shields.io/badge/📦_完整包_/_lite-0f172a?style=for-the-badge" alt="完整包 / lite"></a>
+<a href="#lite"><img src="https://img.shields.io/badge/⚡_Lite_更新包-0f172a?style=for-the-badge" alt="Lite 更新包"></a>
 <a href="#compatibility"><img src="https://img.shields.io/badge/📱_兼容性-0f172a?style=for-the-badge" alt="兼容性"></a>
+<a href="#mainproject"><img src="https://img.shields.io/badge/🧭_主项目-0f172a?style=for-the-badge" alt="主项目"></a>
 <a href="#faq"><img src="https://img.shields.io/badge/❓_常见问题-0f172a?style=for-the-badge" alt="常见问题"></a>
+<a href="#donate"><img src="https://img.shields.io/badge/❤️_支持-0f172a?style=for-the-badge" alt="支持"></a>
 <a href="#download"><img src="https://img.shields.io/badge/⬇️_下载-0f172a?style=for-the-badge" alt="下载"></a>
 
 </div>
@@ -54,7 +55,8 @@ Google 兼容 · FontBridge Hook · 应用字体适配 · 在线更新
 字体本身是真实可变字体（`wght` 150–700），不是拿粗体细体复制凑字重。
 
 <p align="center">
-<img src="docs/assets/02-color-symbols.png" alt="颜色符号具体" width="88%">
+<img src="docs/assets/01-profiles.jpg" alt="718 / 911 / GT3 三套配色" width="100%">
+<img src="docs/assets/02-color-symbols.png" alt="颜色符号具体" width="100%">
 </p>
 
 > 刷入时用音量键选：**[下]** 循环切换，**[上]** 确认。  
@@ -422,6 +424,65 @@ lite 只更新模块代码，不覆盖字体包
 
 字体包独立于模块版本，可以单独更新 / 回滚。
 
+<a id="lite"></a>
+
+### ⚡ Lite 更新包（新仓库）
+
+Lite 是**已安装用户**的 OTA 更新包，不是完整包。
+
+```text
+新用户 / 首次安装：不能用 lite，必须用完整包
+已装 4.6.0+：可以用 lite，只更新模块代码
+体积：约 1.1MB
+```
+
+仓库：
+
+[porsche-font-lite](https://github.com/ayss2188/porsche-font-lite)
+
+| Lite 包 | 下载 |
+|---|---|
+| 三合一 | [porsche-font-multi-v4.7.3-lite.zip](https://github.com/ayss2188/porsche-font-lite/releases/download/v4.7.3/porsche-font-multi-v4.7.3-lite.zip) |
+| 718 | [porsche-font-718-v4.7.3-lite.zip](https://github.com/ayss2188/porsche-font-lite/releases/download/v4.7.3/porsche-font-718-v4.7.3-lite.zip) |
+| 911 | [porsche-font-911-v4.7.3-lite.zip](https://github.com/ayss2188/porsche-font-lite/releases/download/v4.7.3/porsche-font-911-v4.7.3-lite.zip) |
+| GT3 | [porsche-font-gt3-v4.7.3-lite.zip](https://github.com/ayss2188/porsche-font-lite/releases/download/v4.7.3/porsche-font-gt3-v4.7.3-lite.zip) |
+
+Lite 不覆盖字体包，不带走内置字体。  
+完整包和 Lite 用同一模块 ID，走同一更新通道。
+
+<a id="mainproject"></a>
+
+## 🧭 另一个项目：自定义字体切换
+
+<p align="center">
+<a href="https://github.com/ayss2188/custom-font-switcher">
+<img src="https://raw.githubusercontent.com/ayss2188/custom-font-switcher/main/docs/assets/01-cover.png" alt="自定义字体切换模块" width="100%">
+</a>
+</p>
+
+这个模块负责**保时捷三套配色，装完就用**。  
+如果你想要的是**导入自己的字体、随时切换**，用主项目：
+
+- 不内置字体，导入自己的 TTF / OTF / WOFF；
+- 支持可变字体、多字重、字体库；
+- 同样自带挂载、真实槽位、原子切换、开机保护；
+- 同样有 Google 兼容、FontBridge Hook、应用字体适配；
+- 字体工具箱支持本地选择、合成、拆字重、瘦身等。
+
+<p align="center">
+
+<a href="https://github.com/ayss2188/custom-font-switcher">
+<img src="https://img.shields.io/badge/主项目-README-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="主项目 README">
+</a>
+<a href="https://github.com/ayss2188/custom-font-switcher/releases/latest">
+<img src="https://img.shields.io/badge/主项目-下载-181717?style=for-the-badge&logo=github&logoColor=white" alt="主项目下载">
+</a>
+
+</p>
+
+> 一句话：**要保时捷三套配色 → 子项目；要自己的字体 → 主项目。**  
+> 两个不要同时安装，切换前先卸载另一个并重启。
+
 <a id="compatibility"></a>
 
 ## 📱 兼容性
@@ -570,6 +631,48 @@ Hook 需要 LSPosed，并勾选 Play 商店 + Google Play 服务。
 - 恢复本模块停用过的 Google 组件；
 - 删除字体库 `/data/adb/custom_font_lib`；
 - 还装着主项目时保留共享字库，避免误删。
+
+<a id="donate"></a>
+
+## ❤️ 为爱发电
+
+主项目和保时捷子项目共用同一套赞赏码和捐赠名单。  
+服务器、OSS 存储、流量、Cloudflare Worker / D1 / R2、域名和测试设备都要成本；项目没有广告，不卖数据，基础功能不收费。
+
+如果这个模块帮到了你，可以请我喝杯奶茶。赞赏完全自愿，不影响任何功能。
+
+<p align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ayss2188/custom-font-switcher/main/docs/assets/support-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ayss2188/custom-font-switcher/main/docs/assets/support-light.png">
+  <img src="https://raw.githubusercontent.com/ayss2188/custom-font-switcher/main/docs/assets/support-light.png" alt="微信赞赏码" width="300">
+</picture>
+
+<br>
+<sub>微信扫码赞赏 · 感谢每一位支持者</sub>
+
+</p>
+
+### 💝 捐赠名单
+
+名单由主项目统一维护，管理端新增记录后同步：
+
+<p align="center">
+
+<a href="https://github.com/ayss2188/custom-font-switcher/blob/main/DONORS.md">
+<img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffontadapt-prod.oss-cn-hangzhou.aliyuncs.com%2Ffontadapt%2Fdonors.json&query=%24.count&label=%E6%8D%90%E8%B5%A0%E4%BA%BA%E6%95%B0&color=ec4899&style=for-the-badge&logo=heart&logoColor=white&cacheSeconds=300" alt="捐赠人数">
+</a>
+<a href="https://github.com/ayss2188/custom-font-switcher/blob/main/DONORS.md">
+<img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffontadapt-prod.oss-cn-hangzhou.aliyuncs.com%2Ffontadapt%2Fdonors.json&query=%24.total&label=%E7%B4%AF%E8%AE%A1&prefix=%C2%A5&color=f59e0b&style=for-the-badge&logo=buymeacoffee&logoColor=white&cacheSeconds=300" alt="累计赞赏">
+</a>
+<a href="https://github.com/ayss2188/custom-font-switcher/blob/main/DONORS.md">
+<img src="https://img.shields.io/badge/%E6%9F%A5%E7%9C%8B%E5%AE%8C%E6%95%B4%E5%90%8D%E5%8D%95-DONORS.md-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="捐赠名单">
+</a>
+
+</p>
+
+> 只显示公开记录；不想公开可以联系作者移除。
 
 <a id="download"></a>
 
