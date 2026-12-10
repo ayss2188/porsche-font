@@ -1,7 +1,9 @@
 {
-  "version": "v4.5.9.4",
-  "versionCode": 450904,
-  "zipUrl": "https://github.com/ayss2188/porsche-font/releases/download/v4.5.9.4/porsche-font-gt3-v4.5.9.4.zip",
-  "changelog": "https://cdn.jsdelivr.net/gh/ayss2188/porsche-font@main/CHANGELOG.md",
-  "sha256": "291b2d5b5417a8bb8063ef6ffb7e43adb41daf4eebbb529a63f729f8efd8bb48"
+  "version": "v4.7.4",
+  "versionCode": 470400,
+  "zipUrl": "https://github.com/ayss2188/porsche-font/releases/download/v4.7.4/porsche-font-gt3-v4.7.4.zip",
+  "changelog": "https://cfs-porsche-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/porsche/gt3/CHANGELOG.md",
+  "sha256": "0786033ceca25138a22f6f9ab6de2a8e304e7711420a527f8a4ea192da433cbb",
+  "size": 28518766,
+  "minModuleCode": 460000
 }
