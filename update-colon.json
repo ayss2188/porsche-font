@@ -1,7 +1,9 @@
 {
-  "version": "v4.5.9.4",
-  "versionCode": 450904,
-  "zipUrl": "https://github.com/ayss2188/porsche-font/releases/download/v4.5.9.4/porsche-font-911-v4.5.9.4.zip",
-  "changelog": "https://cdn.jsdelivr.net/gh/ayss2188/porsche-font@main/CHANGELOG.md",
-  "sha256": "2b2c30f5624828c121578a2d45bf097c2f8439c3bffd52377ad9bb0011ce1777"
+  "version": "v4.7.4",
+  "versionCode": 470400,
+  "zipUrl": "https://github.com/ayss2188/porsche-font/releases/download/v4.7.4/porsche-font-911-v4.7.4.zip",
+  "changelog": "https://cfs-porsche-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/porsche/911/CHANGELOG.md",
+  "sha256": "d08be83261f2536814805a843a352f81576ac3f53a13b29d2166aa4208e5501c",
+  "size": 28518738,
+  "minModuleCode": 460000
 }
