@@ -5,7 +5,7 @@
   "aliyunZipUrl": "https://cfs-porsche-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/porsche/718/porsche-font-718-v4.7.4.zip",
   "githubZipUrl": "https://github.com/ayss2188/porsche-font/releases/download/v4.7.4/porsche-font-718-v4.7.4.zip",
   "changelog": "https://cfs-porsche-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/porsche/718/CHANGELOG.md",
-  "sha256": "0e2a0a7512b8ff5ee3714c2893d04789d0abd662062dd7dd34abf18d1405ab66",
-  "size": 28517894,
+  "sha256": "ad513cabab3a093446f58fd89f3083ce063b6a2f40c09e1df2f92915bcb0a53a",
+  "size": 28517736,
   "minModuleCode": 460000
 }
