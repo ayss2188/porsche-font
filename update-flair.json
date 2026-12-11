@@ -5,7 +5,7 @@
   "aliyunZipUrl": "https://cfs-porsche-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/porsche/gt3/porsche-font-gt3-v4.7.4.zip",
   "githubZipUrl": "https://github.com/ayss2188/porsche-font/releases/download/v4.7.4/porsche-font-gt3-v4.7.4.zip",
   "changelog": "https://cfs-porsche-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/porsche/gt3/CHANGELOG.md",
-  "sha256": "389fb4bf545e1e9830b185d4e9da3ac5cea14e22347c1ab981d46886d9f98e5d",
-  "size": 28518029,
+  "sha256": "443ab340db8010c230a80e010579d4358836220fb547134a0af081eb13f34544",
+  "size": 28517878,
   "minModuleCode": 460000
 }
