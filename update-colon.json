@@ -5,7 +5,7 @@
   "aliyunZipUrl": "https://cfs-porsche-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/porsche/911/porsche-font-911-v4.7.4.zip",
   "githubZipUrl": "https://github.com/ayss2188/porsche-font/releases/download/v4.7.4/porsche-font-911-v4.7.4.zip",
   "changelog": "https://cfs-porsche-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/porsche/911/CHANGELOG.md",
-  "sha256": "ab64a21326eb1f434d4b13278fc52ffb1f1cc9081301f11bfa9b4ac91e417a5a",
-  "size": 28518001,
+  "sha256": "7c017c953bda647e963d3877faea0b89fc4d9cf58f1264531bf5b9b70e611e03",
+  "size": 28517850,
   "minModuleCode": 460000
 }
