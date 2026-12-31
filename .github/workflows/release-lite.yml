@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  FONTS_ZIP_URL: "https://github.com/ayss2188/porsche-font/releases/download/fonts-v7/porsche-font-profiles-v7.zip"
+  FONTS_ZIP_URL: "https://github.com/ayss2188/porsche-font/releases/download/fonts-v10/porsche-font-profiles-v10.zip"
   LITE_REPO: "ayss2188/porsche-font-lite"
   OSS_BUCKET: "cfs-porsche-downloads-q2188366745"
   OSS_ENDPOINT: "oss-cn-hangzhou.aliyuncs.com"
