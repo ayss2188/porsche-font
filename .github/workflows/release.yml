@@ -11,7 +11,7 @@ permissions:
 env:
   # 鈿狅笍 杩欓噷鎸囧悜銆屽瓧浣撶礌鏉愩€峈elease 鐨勯檮浠讹紙涓夊悎涓€ zip锛岄噷闈㈡槸 profiles/*.ttf锛夈€?  #    fonts-v4 = 淇ソ PostScript 鍚嶇殑閭ｄ竴鐗堬紙v4.3.5 璧峰繀椤荤敤杩欎釜锛夛細
   #      鏃х増涓変唤瀛椾綋鐨?name 琛ㄦ槸鍧忕殑锛坧ostscript 鍚?= "鏈畾涔?锛夛紝
-  #      涓€鍔?ColorOS 杩欑被"鎸?postscriptName 鎵惧瓧浣?鐨?ROM 浼氭弧灞忔柟鍧椼€?  #      v1 浠嶇劧鍦ㄧ嚎锛堣€?tag 鐨勫寘瑕佽兘閲嶆墦锛夛紝浣?*涓嶈鍐嶉€€鍥炲幓**銆?  #    鎹?fonts-v2 涔嬪墠璇风‘璁よ Release 宸茬粡寤哄ソ銆侀檮浠跺凡涓婁紶锛屽惁鍒?CI 浼氬湪鍙栧瓧浣撻偅姝ュけ璐ャ€?  FONTS_ZIP_URL: "https://github.com/ayss2188/porsche-font/releases/download/fonts-v9/porsche-font-profiles-v9.zip"
+  #      涓€鍔?ColorOS 杩欑被"鎸?postscriptName 鎵惧瓧浣?鐨?ROM 浼氭弧灞忔柟鍧椼€?  #      v1 浠嶇劧鍦ㄧ嚎锛堣€?tag 鐨勫寘瑕佽兘閲嶆墦锛夛紝浣?*涓嶈鍐嶉€€鍥炲幓**銆?  #    鎹?fonts-v2 涔嬪墠璇风‘璁よ Release 宸茬粡寤哄ソ銆侀檮浠跺凡涓婁紶锛屽惁鍒?CI 浼氬湪鍙栧瓧浣撻偅姝ュけ璐ャ€?  FONTS_ZIP_URL: "https://github.com/ayss2188/porsche-font/releases/download/fonts-v10/porsche-font-profiles-v10.zip"
 
 jobs:
   build:
